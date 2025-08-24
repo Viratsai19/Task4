@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Combined Web Projects</title>
+  <style>
+    /* General Styles */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      background: #f5f5f5;
+      color: #333;
+    }
+
+    header {
+      background: #4CAF50;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 1.5rem;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #333;
+    }
+
+    nav a {
+      color: white;
+      padding: 14px 20px;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      background: #575757;
+    }
+
+    section {
+      padding: 20px;
+      margin: 20px auto;
+      max-width: 1000px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #4CAF50;
+    }
+
+    /* Portfolio */
+    .portfolio-projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+    }
+
+    .project-card {
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background: #fafafa;
+    }
+
+    /* To-Do List */
+    #todo-input {
+      padding: 10px;
+      width: 70%;
+      margin-right: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    #add-task {
+      padding: 10px 15px;
+      border: none;
+      background: #4CAF50;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    ul#task-list {
+      list-style: none;
+      padding: 0;
+      margin-top: 15px;
+    }
+
+    ul#task-list li {
+      padding: 10px;
+      margin: 5px 0;
+      background: #eee;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    ul#task-list button {
+      background: red;
+      border: none;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    /* Product Listing */
+    .filters {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+    }
+
+    .product {
+      border: 1px solid #ccc;
+      padding: 15px;
+      border-radius: 8px;
+      background: #fafafa;
+    }
+
+    .product h4 {
+      margin: 0 0 10px;
+    }
+
+    @media (max-width: 600px) {
+      nav { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>🌐 Combined Web Projects</header>
+
+  <nav>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#todo">To-Do App</a>
+    <a href="#products">Products</a>
+  </nav>
+
+  <!-- Portfolio Website -->
+  <section id="portfolio">
+    <h2>Personal Portfolio</h2>
+    <p>Hello! I’m a web developer showcasing my work.</p>
+
+    <h3>About</h3>
+    <p>I specialize in front-end and full-stack web development. Passionate about building responsive, user-friendly websites.</p>
+
+    <h3>Projects</h3>
+    <div class="portfolio-projects">
+      <div class="project-card">
+        <h4>Project 1</h4>
+        <p>A responsive portfolio website.</p>
+      </div>
+      <div class="project-card">
+        <h4>Project 2</h4>
+        <p>A JavaScript-based quiz app.</p>
+      </div>
+      <div class="project-card">
+        <h4>Project 3</h4>
+        <p>A product listing page with filtering and sorting.</p>
+      </div>
+    </div>
+
+    <h3>Contact</h3>
+    <p>Email: <a href="mailto:you@example.com">you@example.com</a></p>
+  </section>
+
+  <!-- To-Do List with Local Storage -->
+  <section id="todo">
+    <h2>To-Do List App</h2>
+    <input type="text" id="todo-input" placeholder="Enter a task...">
+    <button id="add-task">Add Task</button>
+    <ul id="task-list"></ul>
+  </section>
+
+  <!-- Product Listing Page -->
+  <section id="products">
+    <h2>Product Listing</h2>
+    <div class="filters">
+      <select id="category-filter">
+        <option value="all">All Categories</option>
+        <option value="electronics">Electronics</option>
+        <option value="books">Books</option>
+        <option value="clothing">Clothing</option>
+      </select>
+
+      <select id="sort-options">
+        <option value="default">Sort By</option>
+        <option value="price-low">Price: Low to High</option>
+        <option value="price-high">Price: High to Low</option>
+        <option value="rating-high">Rating: High to Low</option>
+      </select>
+    </div>
+
+    <div class="product-grid" id="product-grid"></div>
+  </section>
+
+  <script>
+    // ---------------- TO-DO LIST ----------------
+    const taskInput = document.getElementById("todo-input");
+    const addTaskBtn = document.getElementById("add-task");
+    const taskList = document.getElementById("task-list");
+
+    let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+    function renderTasks() {
+      taskList.innerHTML = "";
+      tasks.forEach((task, i) => {
+        const li = document.createElement("li");
+        li.textContent = task;
+        const delBtn = document.createElement("button");
+        delBtn.textContent = "X";
+        delBtn.onclick = () => {
+          tasks.splice(i, 1);
+          localStorage.setItem("tasks", JSON.stringify(tasks));
+          renderTasks();
+        };
+        li.appendChild(delBtn);
+        taskList.appendChild(li);
+      });
+    }
+
+    addTaskBtn.addEventListener("click", () => {
+      if (taskInput.value.trim()) {
+        tasks.push(taskInput.value.trim());
+        localStorage.setItem("tasks", JSON.stringify(tasks));
+        taskInput.value = "";
+        renderTasks();
+      }
+    });
+
+    renderTasks();
+
+    // ---------------- PRODUCT LISTING ----------------
+    const products = [
+      { name: "Laptop", category: "electronics", price: 900, rating: 4.5 },
+      { name: "T-Shirt", category: "clothing", price: 20, rating: 4.0 },
+      { name: "Headphones", category: "electronics", price: 100, rating: 4.7 },
+      { name: "Novel", category: "books", price: 15, rating: 4.3 },
+      { name: "Sneakers", category: "clothing", price: 50, rating: 4.6 }
+    ];
+
+    const productGrid = document.getElementById("product-grid");
+    const categoryFilter = document.getElementById("category-filter");
+    const sortOptions = document.getElementById("sort-options");
+
+    function renderProducts(items) {
+      productGrid.innerHTML = "";
+      items.forEach(p => {
+        const div = document.createElement("div");
+        div.className = "product";
+        div.innerHTML = `<h4>${p.name}</h4>
+                         <p>Category: ${p.category}</p>
+                         <p>Price: $${p.price}</p>
+                         <p>Rating: ⭐${p.rating}</p>`;
+        productGrid.appendChild(div);
+      });
+    }
+
+    function filterAndSort() {
+      let filtered = [...products];
+
+      // filter
+      const category = categoryFilter.value;
+      if (category !== "all") {
+        filtered = filtered.filter(p => p.category === category);
+      }
+
+      // sort
+      const sort = sortOptions.value;
+      if (sort === "price-low") filtered.sort((a,b)=>a.price-b.price);
+      if (sort === "price-high") filtered.sort((a,b)=>b.price-a.price);
+      if (sort === "rating-high") filtered.sort((a,b)=>b.rating-a.rating);
+
+      renderProducts(filtered);
+    }
+
+    categoryFilter.addEventListener("change", filterAndSort);
+    sortOptions.addEventListener("change", filterAndSort);
+
+    renderProducts(products);
+  </script>
+</body>
+</html>
